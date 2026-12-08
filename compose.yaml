@@ -1,0 +1,47 @@
+services:
+  mailpit:
+    image: ghcr.io/appjail-makejails/mailpit:15.1
+    restart: unless-stopped
+    ports:
+      - 8025:8025/tcp
+      - 1025:1025/tcp
+    volumes:
+      - /containers/mailpit/data:/data
+    environment:
+      MP_DATABASE: /data/mailpit.db
+      MP_UI_AUTH_FILE: ""
+      PGID: "1000"
+      PUID: "1000"
+      UMASK: "0022"
+x-daemonless:
+  title: Mailpit
+  description: Mailpit is a multi-platform email testing tool & API for developers. It acts as both an SMTP server, and provides a web interface to view all captured emails.
+  category: DevOps
+  upstream_url: https://github.com/axllent/mailpit
+  web_url: https://mailpit.axllent.org/
+  appjail: true
+  docs:
+    ports:
+      "8025": Web UI
+      "1025": SMTP
+    volumes:
+      /data:
+        desc: Message database and auth files
+        level: primary
+    env:
+      MP_DATABASE:
+        desc: Database file. Without it messages are stored in a temporary file deleted on exit
+        level: advanced
+      MP_UI_AUTH_FILE:
+        desc: Password file for web UI basic auth. Create it inside the data volume first
+        level: advanced
+        optional: true
+      PGID:
+        desc: Equivalent to `PUID` but for the Process Group ID.
+        level: advanced
+      PUID:
+        desc: Process User ID for the container's main process, allowing you to match the owner of files written to mounted host volumes to your host system's user. Writable volumes are changed based on this environment variable.
+        level: advanced
+      UMASK:
+        desc: Override default umask setting.
+        level: advanced
