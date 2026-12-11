@@ -6,7 +6,7 @@ It acts as both an SMTP server, and provides a web interface to view all capture
 
 mailpit.axllent.org
 
-<img src="https://camo.githubusercontent.com/5c194f92f50b12496a8836090aba2dbcff5379937606f4fa220490610c4a8d14/68747470733a2f2f696d6775722e636f6d2f57576d467349302e706e67" width="30%" height="auto" alt="Mailpit logo">
+<img src="https://i.imgur.com/WWmFsI0.png" width="30%" height="auto" alt="Mailpit logo">
 
 ## How to use this Makejail
 
