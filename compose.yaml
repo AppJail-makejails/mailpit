@@ -1,6 +1,6 @@
 services:
   mailpit:
-    image: ghcr.io/appjail-makejails/mailpit:15.1
+    image: ghcr.io/appjail-makejails/mailpit:15.2
     restart: unless-stopped
     ports:
       - 8025:8025/tcp
